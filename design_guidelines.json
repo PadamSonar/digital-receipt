@@ -1,0 +1,131 @@
+{
+  "app_name": "MoneyCare",
+  "archetype": "Organic & Earthy",
+  "theme_strategy": "Light + Dark Mode",
+  "currency": "₹",
+  "typography": {
+    "font_family_heading": "Outfit",
+    "font_family_body": "Manrope",
+    "scales": {
+      "h1": { "size": 32, "weight": "700", "line_height": 40, "tracking": -0.5 },
+      "h2": { "size": 24, "weight": "600", "line_height": 32, "tracking": -0.3 },
+      "h3": { "size": 20, "weight": "600", "line_height": 28, "tracking": -0.2 },
+      "body_lg": { "size": 18, "weight": "400", "line_height": 26, "tracking": 0 },
+      "body_base": { "size": 16, "weight": "500", "line_height": 24, "tracking": 0 },
+      "body_sm": { "size": 14, "weight": "500", "line_height": 20, "tracking": 0.1 },
+      "caption": { "size": 12, "weight": "600", "line_height": 16, "tracking": 0.2, "uppercase": true }
+    }
+  },
+  "colors": {
+    "light": {
+      "primary": "#114232", 
+      "primary_soft": "#E6F0ED",
+      "background": "#F9FAFB",
+      "surface": "#FFFFFF",
+      "surface_alt": "#F3F4F6",
+      "text_main": "#111827",
+      "text_muted": "#6B7280",
+      "border": "#E5E7EB",
+      "success": "#2A9D8F",
+      "success_bg": "#E8F5F3",
+      "danger": "#E76F51",
+      "danger_bg": "#FCECE8",
+      "warning": "#F4A261",
+      "warning_bg": "#FEF4EC"
+    },
+    "dark": {
+      "primary": "#4A7A64",
+      "primary_soft": "#1A2C25",
+      "background": "#121212",
+      "surface": "#1E1E1E",
+      "surface_alt": "#2A2A2A",
+      "text_main": "#F9FAFB",
+      "text_muted": "#9CA3AF",
+      "border": "#333333",
+      "success": "#34B3A4",
+      "success_bg": "#0D2B27",
+      "danger": "#ED8971",
+      "danger_bg": "#3D1A12",
+      "warning": "#F6B782",
+      "warning_bg": "#3D2715"
+    }
+  },
+  "spacing": {
+    "screen_padding": 24,
+    "card_padding": 20,
+    "item_gap": 16,
+    "small_gap": 8,
+    "touch_target_min": 48
+  },
+  "radii": {
+    "card": 24,
+    "button": 16,
+    "chip": 100,
+    "input": 16
+  },
+  "shadows": {
+    "light": {
+      "soft": "shadow-color: #000; shadow-offset: 0px 4px; shadow-opacity: 0.05; shadow-radius: 12px; elevation: 2",
+      "medium": "shadow-color: #000; shadow-offset: 0px 8px; shadow-opacity: 0.08; shadow-radius: 20px; elevation: 4"
+    },
+    "dark": {
+      "soft": "shadow-color: #000; shadow-offset: 0px 4px; shadow-opacity: 0.2; shadow-radius: 12px; elevation: 2",
+      "medium": "shadow-color: #000; shadow-offset: 0px 8px; shadow-opacity: 0.3; shadow-radius: 20px; elevation: 4"
+    }
+  },
+  "components_recipes": {
+    "card": "Use surface color, radii.card (24px), and shadows.soft. Internal padding should be spacing.card_padding (20px). No borders in light mode; optional 1px border.border in dark mode.",
+    "bottom_tab_bar": "Height 80px (plus safe area bottom). White/Dark surface. Border top radius 24px. Shadow medium. Absolute position.",
+    "fab_center": "Size 64x64, rounded 32px (circle). Placed centrally in bottom tab bar, elevated -30px (overlapping above the bar). Primary color background, white plus icon.",
+    "transaction_row": "Flex-row, items center, padding vertical 12px. Left: icon in rounded 12px box (surface_alt bg). Center: Title (body_base) and Category (body_sm, text_muted). Right: Amount (body_base, weight 600, colored Success or Danger).",
+    "progress_bar": "Height 8px, full rounded (radii.chip). Track: surface_alt. Fill: Primary (for neutral), Success (<80%), Warning (80-99%), Danger (100%+). No external chart libraries needed, just React Native View with width percentage.",
+    "category_chip": "Padding Horizontal 16px, Padding Vertical 8px, full rounded. Background: primary_soft (or gray). Text: primary (or text_main).",
+    "header_nav": "Transparent background, padding top Safe Area + 10px. Back button (44x44 touch target) on left, screen title (h3) center."
+  },
+  "screens": {
+    "onboarding": {
+      "layout": "Full screen image top (50% height), bottom container (radii 32px top-left/right) with h1, body_lg, and wide primary button 'Next'. Images: wallet -> analytics -> savings."
+    },
+    "home_dashboard": {
+      "components": [
+        "Header: Greeting + Profile avatar. (Right side).",
+        "Total Balance Card: Large card, primary background. Shows 'Total Balance' in white_muted, large ₹ amount (h1) in white. Two sub-buttons: Income / Expense.",
+        "Monthly Progress: Thin progress bar showing budget spent.",
+        "Quick Actions: Row of 4 icon buttons (Send, Receive, Bills, More).",
+        "Recent Transactions: List header + 4 recent rows."
+      ]
+    },
+    "add_transaction": {
+      "type": "Modal / Screen",
+      "layout": "Amount input (massive text, centered). Type toggles (Income/Expense/Transfer). Category grid (chips). Date picker. Notes input. Full width 'Save' button."
+    },
+    "budget": {
+      "layout": "Monthly overview at top. List of category cards below. Each card shows Category Name, Spent / Total amount, and a colored progress bar."
+    },
+    "reports": {
+      "visuals": "Avoid heavy libs. Use custom RN View-based bar charts (flex bars with height %). Pie charts can be done with simple react-native-svg or segmented rounded bars if SVG isn't possible."
+    }
+  },
+  "icons": {
+    "library": "@expo/vector-icons (Feather or Ionicons)",
+    "style": "Simple, outline, stroke width 2px."
+  },
+  "media_urls": {
+    "onboarding_1": "https://static.prod-images.emergentagent.com/jobs/7d5f69a6-761b-4fc9-9b1c-cf45d1ebea39/images/eeb6c7ea1cf38cdcf028d2b4af8e201f44b4c40553a4e91f3ca98cd2bf07f57b.png",
+    "onboarding_2": "https://static.prod-images.emergentagent.com/jobs/7d5f69a6-761b-4fc9-9b1c-cf45d1ebea39/images/c69eb78fa93f50e7ad402542890e3eaad95ec9c578b2683ce587d346cc4f7ce2.png",
+    "onboarding_3": "https://static.prod-images.emergentagent.com/jobs/7d5f69a6-761b-4fc9-9b1c-cf45d1ebea39/images/74250fd76eea4af05f761377f9deb6e9cf7cc37f3afec2cb8f5b1c45d0676892.png"
+  },
+  "accessibility": {
+    "test_ids": "All interactive buttons, text inputs, and major navigation elements MUST have a testID attribute for React Native testing. Example: testID='login-button', testID='transaction-amount-text'.",
+    "touch_targets": "Minimum 48x48 logical pixels for all tap targets (buttons, links, icons)."
+  },
+  "instructions_to_main_agent": [
+    "This is a React Native Expo app using standard StyleSheet or Nativewind. Apply styles carefully adhering to the mobile ecosystem (no div, span, etc.).",
+    "Use SafeAreaView heavily to prevent overlaps with notches.",
+    "Do not install heavy third-party chart libraries like react-chartjs. Use raw RN Views to build bar charts and progress bars.",
+    "Always use the Indian Rupee symbol '₹' as requested.",
+    "Ensure dark mode is fully functional using standard Expo appearance hooks (useColorScheme).",
+    "For the bottom tab, implement a custom TabBar component to support the raised Center FAB (Floating Action Button).",
+    "In React Native, pass `testID` instead of `data-testid` for automated testing."
+  ]
+}
