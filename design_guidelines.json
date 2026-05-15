@@ -1,0 +1,130 @@
+{
+  "project_name": "Digital Receipt: Smart Expense Tracking",
+  "app_type": "mobile_web_app",
+  "theme_archetype": "Archetype 1 (Organic & Earthy) - Warm Minimalism",
+  "colors": {
+    "light": {
+      "background": "#F9F9F7",
+      "surface": "#FFFFFF",
+      "primary": "#4A6C58",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#EAEAE2",
+      "secondary_foreground": "#2C332D",
+      "accent": "#E88D67",
+      "accent_foreground": "#FFFFFF",
+      "destructive": "#D35A5A",
+      "destructive_foreground": "#FFFFFF",
+      "muted": "#F0F0EB",
+      "muted_foreground": "#8B958D",
+      "border": "#E2E2D9",
+      "input": "#E2E2D9",
+      "text_main": "#1A1D1A"
+    },
+    "dark": {
+      "background": "#121413",
+      "surface": "#1A1D1A",
+      "primary": "#84A98C",
+      "primary_foreground": "#121413",
+      "secondary": "#2C332D",
+      "secondary_foreground": "#EAEAE2",
+      "accent": "#E88D67",
+      "accent_foreground": "#121413",
+      "destructive": "#D35A5A",
+      "destructive_foreground": "#FFFFFF",
+      "muted": "#242825",
+      "muted_foreground": "#8B958D",
+      "border": "#2C332D",
+      "input": "#2C332D",
+      "text_main": "#F9F9F7"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight leading-tight",
+      "h2": "text-2xl md:text-3xl font-semibold tracking-tight",
+      "h3": "text-xl md:text-2xl font-medium tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted-foreground",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground"
+    },
+    "currency_format": "₹ INR"
+  },
+  "spacing_and_layout": {
+    "screen_padding": "px-4 md:px-6 py-6 pb-24",
+    "card_gap": "gap-4 md:gap-6",
+    "section_gap": "gap-8 md:gap-10",
+    "border_radius": {
+      "small": "rounded-lg",
+      "medium": "rounded-xl",
+      "large": "rounded-2xl",
+      "full": "rounded-full"
+    }
+  },
+  "components": {
+    "cards": {
+      "style": "bg-surface rounded-2xl border border-border shadow-sm overflow-hidden",
+      "padding": "p-5",
+      "hover": "hover:shadow-md transition-shadow duration-200"
+    },
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground rounded-xl px-6 py-3 font-medium active:scale-95 transition-transform",
+      "secondary": "bg-secondary text-secondary-foreground rounded-xl px-6 py-3 font-medium active:scale-95 transition-transform",
+      "fab": "absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-[0_8px_16px_rgba(74,108,88,0.3)] hover:scale-105 active:scale-95 transition-all z-50 border-4 border-background"
+    },
+    "bottom_nav": {
+      "container": "fixed bottom-0 left-0 right-0 h-16 bg-surface border-t border-border flex justify-around items-center z-40 pb-safe",
+      "item": "flex flex-col items-center justify-center w-16 text-muted-foreground hover:text-primary transition-colors",
+      "active_item": "text-primary font-medium"
+    },
+    "inputs": {
+      "style": "bg-background border border-border rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all",
+      "label": "text-sm font-medium mb-1.5 text-text_main"
+    },
+    "charts": {
+      "style": "minimalist",
+      "curves": "monotone",
+      "stroke_width": 3,
+      "fill_opacity": 0.1
+    }
+  },
+  "media": {
+    "images": {
+      "onboarding_hero": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/24eff8e5-5023-4bb4-9d11-3ed7334d52cb/images/7a181128ad8bc47431a211997f27a51b8ba7fbb1a0127fb76ea131f200979f63.png",
+        "description": "Abstract 3D minimal composition for the onboarding screen hero section",
+        "placement": "Onboarding screen top graphic"
+      },
+      "empty_receipts": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/24eff8e5-5023-4bb4-9d11-3ed7334d52cb/images/d8e38e4e5e668640d8a03ecb86978cffc5a346daf0526a88b5bff556abaf4c49.png",
+        "description": "Minimalist single receipt graphic for empty states",
+        "placement": "Dashboard or Receipts List when there is no data"
+      },
+      "user_avatar": {
+        "url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwcm9maWxlJTIwaGVhZHNob3R8ZW58MHx8fHwxNzc4ODU5MTY3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional smiling woman avatar",
+        "placement": "Settings screen profile picture or top right of Dashboard"
+      }
+    }
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "weight": "regular",
+    "instructions": "Use Phosphor icons for a premium, clean mobile look. Use 'duotone' weight for active states on the bottom nav."
+  },
+  "instructions_to_main_agent": [
+    "This is a mobile-first web app (Expo style layout). Restrict max width of the main container to 'max-w-md mx-auto' if viewed on desktop, to maintain mobile aspect ratio.",
+    "Add 'pb-24' to all main scrollable views to prevent content from hiding behind the fixed bottom navigation bar.",
+    "The Bottom Tab Bar must have a centered Floating Action Button (FAB) that breaks out of the top border. Use relative/absolute positioning. The FAB must have a thick border matching the app background color to create a 'cutout' effect.",
+    "All interactive elements MUST have 'data-testid' attributes (e.g., data-testid='add-receipt-fab', data-testid='login-button').",
+    "For the Dashboard: 'Total Expenses This Month' should be a prominent, full-width card. Underneath, use a 2-column grid for 'Today\\'s Expense' and 'Highest Category'.",
+    "Use Recharts or Shadcn Charts for the Analytics screen. Ensure chart tooltips match the card styling (rounded-xl, shadow-sm).",
+    "Onboarding screen should use the 'onboarding_hero' image with a subtle fade-in animation, followed by the title and subtitle.",
+    "Do not use generic blue/purple. Stick strictly to the Organic & Earthy palette defined in 'colors' (Sage green, Sand, Charcoal)."
+  ]
+}
