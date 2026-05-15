@@ -9,6 +9,7 @@ import {
   Switch,
   Modal,
   Pressable,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -49,16 +50,20 @@ export default function Settings() {
   };
 
   const onLogout = () => {
+    const doLogout = async () => {
+      await logout();
+      router.replace("/(auth)/login");
+    };
+    if (Platform.OS === "web") {
+      // eslint-disable-next-line no-alert
+      if (typeof window !== "undefined" && window.confirm("Log out? You can log back in any time.")) {
+        doLogout();
+      }
+      return;
+    }
     Alert.alert("Log out?", "You can log back in any time.", [
       { text: "Cancel", style: "cancel" },
-      {
-        text: "Log out",
-        style: "destructive",
-        onPress: async () => {
-          await logout();
-          router.replace("/(auth)/login");
-        },
-      },
+      { text: "Log out", style: "destructive", onPress: doLogout },
     ]);
   };
 

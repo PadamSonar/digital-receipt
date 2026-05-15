@@ -55,24 +55,27 @@ export default function ReceiptDetails() {
   const currency = user?.currency || "INR";
 
   const onDelete = () => {
+    const doDelete = async () => {
+      if (!receipt) return;
+      setDeleting(true);
+      try {
+        await api.deleteReceipt(receipt.id);
+        router.back();
+      } catch (e: any) {
+        Alert.alert("Could not delete", e?.message || "Try again.");
+      } finally {
+        setDeleting(false);
+      }
+    };
+    if (Platform.OS === "web") {
+      if (typeof window !== "undefined" && window.confirm("Delete this receipt? This cannot be undone.")) {
+        doDelete();
+      }
+      return;
+    }
     Alert.alert("Delete receipt?", "This action cannot be undone.", [
       { text: "Cancel", style: "cancel" },
-      {
-        text: "Delete",
-        style: "destructive",
-        onPress: async () => {
-          if (!receipt) return;
-          setDeleting(true);
-          try {
-            await api.deleteReceipt(receipt.id);
-            router.back();
-          } catch (e: any) {
-            Alert.alert("Could not delete", e?.message || "Try again.");
-          } finally {
-            setDeleting(false);
-          }
-        },
-      },
+      { text: "Delete", style: "destructive", onPress: doDelete },
     ]);
   };
 
