@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
+import DateTimePicker, { DateTimePickerEvent } from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
 import { useTheme } from "@/src/context/ThemeContext";
 import { useAuth } from "@/src/context/AuthContext";
@@ -43,6 +44,7 @@ export default function AddReceipt() {
   const [saving, setSaving] = useState(false);
   const [showCatPicker, setShowCatPicker] = useState(false);
   const [showPayPicker, setShowPayPicker] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
   // Form
   const [shopName, setShopName] = useState("");
@@ -298,20 +300,71 @@ export default function AddReceipt() {
           </View>
 
           {/* Date */}
-          <FieldLabel theme={theme}>Receipt date (YYYY-MM-DD)</FieldLabel>
-          <View style={[styles.inputBox, { backgroundColor: theme.input, borderColor: theme.border }]}>
+          <FieldLabel theme={theme}>Receipt date</FieldLabel>
+          <TouchableOpacity
+            testID="add-date-trigger"
+            style={[styles.inputBox, { backgroundColor: theme.input, borderColor: theme.border }]}
+            onPress={() => {
+              setShowDatePicker(true);
+              setShowCatPicker(false);
+              setShowPayPicker(false);
+            }}
+            activeOpacity={0.8}
+          >
             <Ionicons name="calendar-outline" size={18} color={theme.textSubtle} />
-            <TextInput
-              testID="add-date-input"
-              value={receiptDate}
-              onChangeText={setReceiptDate}
-              placeholder="2026-02-15"
-              placeholderTextColor={theme.textSubtle}
-              style={[styles.input, { color: theme.text }]}
-              autoCapitalize="none"
-            />
-            <Text style={{ color: theme.textSubtle, fontSize: 12 }}>{formatDateShort(receiptDate)}</Text>
-          </View>
+            <Text style={[styles.input, { color: theme.text, paddingVertical: 14 }]} testID="add-date-display">
+              {formatDateShort(receiptDate)}
+            </Text>
+            <Ionicons name="chevron-down" size={18} color={theme.textSubtle} />
+          </TouchableOpacity>
+          {showDatePicker ? (
+            Platform.OS === "web" ? (
+              <View style={[styles.pickerWrap, { backgroundColor: theme.surface, borderColor: theme.border, padding: 12 }]}>
+                {React.createElement("input", {
+                  type: "date",
+                  value: receiptDate,
+                  max: new Date().toISOString().slice(0, 10),
+                  onChange: (e: any) => {
+                    if (e.target.value) setReceiptDate(e.target.value);
+                  },
+                  style: {
+                    fontSize: 16,
+                    padding: 10,
+                    borderRadius: 10,
+                    border: `1px solid ${theme.border}`,
+                    backgroundColor: theme.input,
+                    color: theme.text,
+                    width: "100%",
+                    outline: "none",
+                  },
+                })}
+                <TouchableOpacity
+                  onPress={() => setShowDatePicker(false)}
+                  style={{ alignSelf: "flex-end", marginTop: 10 }}
+                  testID="add-date-done"
+                >
+                  <Text style={{ color: theme.primary, fontWeight: "700" }}>Done</Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <DateTimePicker
+                value={(() => {
+                  const d = new Date(receiptDate);
+                  return isNaN(d.getTime()) ? new Date() : d;
+                })()}
+                mode="date"
+                display={Platform.OS === "ios" ? "inline" : "default"}
+                maximumDate={new Date()}
+                onChange={(event: DateTimePickerEvent, selected?: Date) => {
+                  if (Platform.OS !== "ios") setShowDatePicker(false);
+                  if (event.type === "set" && selected) {
+                    setReceiptDate(selected.toISOString().slice(0, 10));
+                  }
+                  if (event.type === "dismissed") setShowDatePicker(false);
+                }}
+              />
+            )
+          ) : null}
 
           {/* Amount */}
           <FieldLabel theme={theme}>Total amount</FieldLabel>

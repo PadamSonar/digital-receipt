@@ -49,7 +49,8 @@
           "photosPermission": "Pick receipts from your photo library",
           "cameraPermission": "Scan receipts using your camera"
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true
