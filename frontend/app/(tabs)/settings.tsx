@@ -26,6 +26,8 @@ export default function Settings() {
 
   const [openCurrency, setOpenCurrency] = useState(false);
   const [openCategory, setOpenCategory] = useState(false);
+  const [openLogoutConfirm, setOpenLogoutConfirm] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const onSelectCurrency = async (code: string) => {
     setOpenCurrency(false);
@@ -50,21 +52,21 @@ export default function Settings() {
   };
 
   const onLogout = () => {
-    const doLogout = async () => {
+    setOpenLogoutConfirm(true);
+  };
+
+  const doLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
       await logout();
+      setOpenLogoutConfirm(false);
       router.replace("/(auth)/login");
-    };
-    if (Platform.OS === "web") {
-      // eslint-disable-next-line no-alert
-      if (typeof window !== "undefined" && window.confirm("Log out? You can log back in any time.")) {
-        doLogout();
-      }
-      return;
+    } catch (e: any) {
+      Alert.alert("Could not log out", e?.message || "Please try again.");
+    } finally {
+      setLoggingOut(false);
     }
-    Alert.alert("Log out?", "You can log back in any time.", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Log out", style: "destructive", onPress: doLogout },
-    ]);
   };
 
   const currentCurrency =
@@ -222,6 +224,54 @@ export default function Settings() {
           </TouchableOpacity>
         ))}
       </PickerModal>
+
+      {/* Logout confirmation modal */}
+      <Modal
+        visible={openLogoutConfirm}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setOpenLogoutConfirm(false)}
+      >
+        <Pressable
+          style={styles.backdrop}
+          onPress={() => !loggingOut && setOpenLogoutConfirm(false)}
+        >
+          <Pressable
+            style={[styles.confirmCard, { backgroundColor: theme.surface }]}
+            onPress={() => {}}
+          >
+            <View style={[styles.confirmIcon, { backgroundColor: theme.destructive + "22" }]}>
+              <Ionicons name="log-out-outline" size={26} color={theme.destructive} />
+            </View>
+            <Text style={[styles.confirmTitle, { color: theme.text }]}>Log out?</Text>
+            <Text style={[styles.confirmBody, { color: theme.textSubtle }]}>
+              You can log back in any time with your email and password.
+            </Text>
+            <View style={styles.confirmRow}>
+              <TouchableOpacity
+                style={[styles.confirmBtn, { backgroundColor: theme.muted }]}
+                onPress={() => setOpenLogoutConfirm(false)}
+                disabled={loggingOut}
+                testID="logout-cancel-btn"
+                activeOpacity={0.85}
+              >
+                <Text style={{ color: theme.text, fontWeight: "700" }}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.confirmBtn, { backgroundColor: theme.destructive, opacity: loggingOut ? 0.7 : 1 }]}
+                onPress={doLogout}
+                disabled={loggingOut}
+                testID="logout-confirm-btn"
+                activeOpacity={0.85}
+              >
+                <Text style={{ color: theme.destructiveForeground, fontWeight: "700" }}>
+                  {loggingOut ? "Logging out..." : "Log out"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -285,7 +335,7 @@ function PickerModal({
 }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose}>
+      <Pressable style={styles.sheetBackdrop} onPress={onClose}>
         <Pressable
           style={[styles.sheet, { backgroundColor: theme.surface }]}
           onPress={() => {}}
@@ -328,7 +378,8 @@ const styles = StyleSheet.create({
   rowIcon: { width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   rowLabel: { flex: 1, fontSize: 14.5, fontWeight: "600" },
   rowValue: { fontSize: 13, fontWeight: "600" },
-  backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "flex-end" },
+  backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "center", alignItems: "center", paddingHorizontal: 24 },
+  sheetBackdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.4)", justifyContent: "flex-end" },
   sheet: {
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
@@ -348,5 +399,30 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: 14,
     borderBottomWidth: 1,
+  },
+  confirmCard: {
+    width: "100%",
+    maxWidth: 360,
+    borderRadius: 24,
+    padding: 24,
+    alignItems: "center",
+  },
+  confirmIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 14,
+  },
+  confirmTitle: { fontSize: 18, fontWeight: "800" },
+  confirmBody: { fontSize: 13, textAlign: "center", marginTop: 6, lineHeight: 20 },
+  confirmRow: { flexDirection: "row", gap: 10, marginTop: 22, width: "100%" },
+  confirmBtn: {
+    flex: 1,
+    paddingVertical: 13,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
